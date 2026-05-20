@@ -1,0 +1,18 @@
+{
+  "info": { "name": "Student Dropout Analysis System", "_postman_id": "e0f6a3f1-8b1c-4f7f-9a0a-sdas", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "base_url", "value": "http://localhost:8000" }, { "key": "token", "value": "" }],
+  "item": [
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base_url}}/api/login", "body": { "mode": "raw", "raw": "{\"email\":\"admin@gmail.com\",\"password\":\"admin123\"}" } }, "event": [{ "listen": "test", "script": { "exec": ["const res=pm.response.json();pm.collectionVariables.set('token',res.data.token);"] } }] },
+    { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base_url}}/api/register", "body": { "mode": "raw", "raw": "{\"name\":\"New Teacher\",\"email\":\"newteacher@gmail.com\",\"password\":\"teacher123\",\"password_confirmation\":\"teacher123\",\"school_id\":1}" } } },
+    { "name": "Me", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/me" } },
+    { "name": "Admin Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/dashboard/admin" } },
+    { "name": "Teacher Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/dashboard/teacher" } },
+    { "name": "Create Student", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{base_url}}/api/students", "body": { "mode": "raw", "raw": "{\"name\":\"Test Student\",\"age\":15,\"gender\":\"male\",\"caste\":\"OBC\",\"class\":9,\"section\":\"A\",\"enrollment_date\":\"2026-01-01\",\"marks_percentage\":45,\"attendance_percentage\":55,\"status\":\"active\"}" } } },
+    { "name": "List Students", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/students?page=1&per_page=15" } },
+    { "name": "Bulk Attendance", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{base_url}}/api/attendance/bulk", "body": { "mode": "raw", "raw": "{\"date\":\"2026-05-06\",\"records\":[{\"student_id\":1,\"status\":\"present\"}]}" } } },
+    { "name": "Schools", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/schools" } },
+    { "name": "Areas", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/areas" } },
+    { "name": "Export CSV", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/reports/export?format=csv" } },
+    { "name": "Logout", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{base_url}}/api/logout" } }
+  ]
+}
